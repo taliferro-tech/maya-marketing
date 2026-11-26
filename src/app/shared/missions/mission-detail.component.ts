@@ -83,6 +83,17 @@ const OUTCOME: Record<string, string> = { action: 'Action', insight: 'Insight', 
             </div>
           }
 
+          @if (m.status === 'awaiting_user' && m.questions?.length) {
+            <!-- Lifted from PlanReply: a Mission opened from a link (the General Assistant) can stop here first (2026-11-26). -->
+            <div class="questions" data-cy="planner-questions">
+              <p>Before I plan it:</p>
+              @for (q of m.questions; track q; let i = $index) {
+                <label class="q"><span>{{ q }}</span><input (input)="setAnswer(i, $any($event.target).value)" [attr.data-cy]="'question-' + i" [disabled]="!m.isOwner"></label>
+              }
+              @if (m.isOwner) { <button type="button" class="btn primary" (click)="answer()" [disabled]="busy()" data-cy="answer-questions">Plan it</button> }
+            </div>
+          }
+
           @if (m.status === 'queued' || m.status === 'running') {
             @if (!m.steps.length) {
               <div class="planning" data-cy="planning"><b>Planning…</b><span>{{ m.statusDetail || 'Working out the steps' }}</span>
@@ -174,6 +185,10 @@ const OUTCOME: Record<string, string> = { action: 'Action', insight: 'Insight', 
   styles: [`
     :host { display: block; font-family: var(--font); color: var(--text); }
     .detail { display: flex; flex-direction: column; gap: 22px; }
+    .questions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 24px; background: var(--surface); }
+    .questions > p { margin: 0; font-weight: 700; }
+    .q { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; width: 100%; }
+    .q input { height: 44px; border-radius: 14px; border: 0; background: var(--bg, #fff); padding: 0 14px; font: inherit; color: var(--text); }
     header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .titles { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -499,6 +514,32 @@ export class MissionDetailComponent implements OnDestroy {
       this.refreshSoon();
     } catch ( error: any ) {
       this.error.set( ( error && error.error && error.error.message ) || 'It didn’t start. Try again.' );
+    } finally {
+      this.busy.set( false );
+    }
+  }
+
+  private readonly answers = signal<string[]>( [] );
+
+  setAnswer ( index: number, value: string ): void {
+    const next = [...this.answers()];
+    next[index] = value;
+    this.answers.set( next );
+  }
+
+  /** Sends the answers; the planner picks the Mission back up. */
+  async answer (): Promise<void> {
+    const m = this.mission();
+    if ( !m ) return;
+    const answers = m.questions.map( ( question, i ) => ( { question, answer: this.answers()[i] || '' } ) ).filter( ( a ) => a.answer.trim() );
+    if ( !answers.length ) return;
+    this.busy.set( true );
+    try {
+      this.mission.set( await this.api.answer( m.id, answers ) );
+      this.answers.set( [] );
+      this.refreshSoon( 2000 );
+    } catch ( error: any ) {
+      this.error.set( ( error && error.error && error.error.message ) || 'Those answers didn’t go through. Try again.' );
     } finally {
       this.busy.set( false );
     }
