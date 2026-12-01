@@ -97,6 +97,11 @@ const CONSULT_BODY = 'Hi Taliferro Tech,\n\nOur business: \nWork we want off our
     .sf__consult { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; margin-top: 24px; padding: 0 22px; border-radius: 999px;
       background: #0f1115; color: #fff !important; font-size: 15px; font-weight: 700; }
     html.dark .sf__consult, :root[data-theme="dark"] .sf__consult { background: #f2f4f8; color: #0f1115 !important; }
+    /* 16Ahead's videos (find.16ahead.com/videos, Ty 2026-12-01): a second, quieter button under Book a consultation. */
+    .sf__videos { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; font-size: 15px; color: #5b4cf5 !important; text-decoration: none; }
+    .sf__videos:hover { text-decoration: underline; }
+    .sf__videos svg { width: 20px; height: 20px; flex: none; }
+    html.dark .sf__videos, :root[data-theme="dark"] .sf__videos { color: #b3a9ff !important; }
     @media (prefers-color-scheme: dark) { :root:not(.light):not([data-theme="light"]) .sf__consult { background: #f2f4f8; color: #0f1115 !important; } }
     .sf__consult svg { width: 16px; height: 16px; }
 
