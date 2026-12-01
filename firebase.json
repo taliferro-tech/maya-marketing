@@ -3,21 +3,47 @@
     "target": "maya-marketing",
     "public": "dist/maya/browser",
     "trailingSlash": false,
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "headers": [
       {
         "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
       },
       {
         "regex": "^/[^.]*$",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
       }
     ],
     "rewrites": [
       {
         "source": "**",
         "destination": "/index.csr.html"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/marketing-employee",
+        "destination": "https://app.16ahead.com/today?tab=run",
+        "type": 302
+      },
+      {
+        "source": "/marketing-employee/plan",
+        "destination": "https://app.16ahead.com/today?tab=plan",
+        "type": 302
       }
     ]
   }
