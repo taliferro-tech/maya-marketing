@@ -3,6 +3,7 @@ import { BehaviorSubject, filter, Observable, take } from 'rxjs';
 import { DataService } from './data.service';
 import { LoggerService } from './logger.service';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 @Injectable( {
   providedIn: 'root'
@@ -16,6 +17,8 @@ export class SettingsService {
   private showOutageBanner: boolean = false;
   private readonly sayItMode: boolean = this.isSayItContext();
   private readonly missingFeatureWarnings = new Set<string>();
+  // Set once Firestore refuses a settings save, so we stop retrying this session.
+  private settingsWriteRefused = false;
 
   constructor (
     private dataService: DataService,
@@ -67,9 +70,7 @@ export class SettingsService {
     const current = this.getSettings();
     const updated = { ...current, [key]: value };
     this.settingsSubject.next( updated );
-    this.dataService.setDocument( 'SETTINGS', this.userId, updated, this.userId ).catch( err => {
-      this.logger.error( 'Auto-saving setting failed', err );
-    } );
+    this.saveSettings( this.userId, updated, 'Auto-saving setting failed' );
   }
 
 
@@ -129,11 +130,43 @@ export class SettingsService {
       } ) );
     }
 
-    this.dataService.setDocument( 'SETTINGS', userId, migrated, userId ).catch( err => {
-      this.logger.error( 'Settings migration save failed', err );
-    } );
+    this.saveSettings( userId, migrated, 'Settings migration save failed' );
 
     return migrated;
+  }
+
+  /**
+   * Settings live at tenants/{tenantId}/settings/{userId}, and the Firestore
+   * rules let only the workspace owner (tenantId == uid) write there. Team
+   * members of someone else's workspace (e.g. a reviewer on the master
+   * workspace) can't, so we keep their settings in memory and never try.
+   */
+  private canWriteSettings ( userId: string ): boolean {
+    if ( !userId || this.settingsWriteRefused ) return false;
+    if ( !environment.multiTenant ) return true;
+    try {
+      return this.dataService.getTenantId() === userId;
+    } catch {
+      return false;
+    }
+  }
+
+  private saveSettings ( userId: string, settings: any, failureMessage: string ): void {
+    if ( !this.canWriteSettings( userId ) ) return;
+    let pending: Promise<unknown>;
+    try {
+      pending = Promise.resolve( this.dataService.setDocument( 'SETTINGS', userId, settings, userId ) );
+    } catch ( err ) {
+      pending = Promise.reject( err );
+    }
+    pending.catch( err => {
+      if ( ( err as any )?.code === 'permission-denied' ) {
+        this.settingsWriteRefused = true;
+        this.logger.info( 'Settings not saved: this account cannot write workspace settings' );
+        return;
+      }
+      this.logger.error( failureMessage, err );
+    } );
   }
 
   isSurveyFeatureEnabled ( shortDescription: string ): boolean {
@@ -290,6 +323,7 @@ export class SettingsService {
     this.userId = '';
     this.isLoggedIn = false;
     this.showOutageBanner = false;
+    this.settingsWriteRefused = false;
     this.missingFeatureWarnings.clear();
   }
 
