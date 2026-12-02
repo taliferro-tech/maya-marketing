@@ -33,6 +33,9 @@ const SEARCH_TINTS: Record<string, string> = Object.fromEntries( MENU_PRODUCTS.m
 import { SoundService } from '../../services/sound.service';
 import { PLATFORM_MENU_CONFIG } from './platform-menu.config';
 
+/** What the menu reads from package.json: the build version and the commit it was built from. */
+interface BuildInfo { version?: string; commit?: string }
+
 /** The Taliferro master account (environment.taliferroTenantId in the hub). */
 const MASTER_UID = 'yH3nWanUv0RqDCNfwXBOXLWuxt52';
 
@@ -90,7 +93,9 @@ export class PlatformMenuComponent {
   readonly accountLinks: MenuLink[] = menuAccountLinks( this.config.app );
   readonly company = MENU_COMPANY;
   readonly toddProfileUrl = MENU_TODD_PROFILE_URL;
-  readonly version = String( ( packageJson as { version?: string } ).version || '' ).trim();
+  /** "2026.12.2-build.1 · 319c29b": the build and the commit it was built from (scripts/stamp-commit.mjs writes "commit" at build time; Ty 2026-12-02). */
+  readonly version = [( packageJson as BuildInfo ).version, ( packageJson as BuildInfo ).commit]
+    .map( ( part ) => String( part || '' ).trim() ).filter( Boolean ).join( ' · ' );
 
   isOpen = false;
   query = '';
