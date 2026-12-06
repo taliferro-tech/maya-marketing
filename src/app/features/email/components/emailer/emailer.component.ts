@@ -18,6 +18,7 @@ import { MomentumThreadService } from '../../../../services/momentum-thread.serv
 import { OutreachApiService } from '../../../../services/outreach-api.service';
 import { EmailDraftingStageOption, EmailDraftingToneOption } from '../../../../services/email.service';
 
+import { SaPreloaderComponent } from '../../../../shared/sa-preloader/sa-preloader.component';
 declare var bootstrap: any;
 
 export interface CatalystAssistantContext {
@@ -51,7 +52,7 @@ export interface CatalystRunContext {
 @Component( {
   selector: 'app-emailer',
   standalone: true,
-  imports: [CommonModule, FormsModule,],
+  imports: [SaPreloaderComponent, CommonModule, FormsModule,],
   templateUrl: './emailer.component.html',
   styleUrl: './emailer.component.css'
 } )

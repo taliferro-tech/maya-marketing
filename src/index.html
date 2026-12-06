@@ -106,6 +106,41 @@
   </script>
 </head>
 <body>
+<!-- sa-boot:start (SYNCED FROM taliferro-ui/preloader-component/boot.html - edit there, then run sync.sh) -->
+<style>
+#sa-boot{--sa-ink:#111318;--sa-blue:#2F6BFF;--sa-bg:#F3F4F7;--sa-sub:#5E6270;--sa-dur:1.6s;position:fixed;inset:0;z-index:2147483000;pointer-events:none;transition:opacity .4s}
+#sa-boot .b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:var(--sa-bg);color:var(--sa-ink);font-family:Inter,system-ui,-apple-system,sans-serif;opacity:0;animation:sa-boot-in .2s ease-out .3s forwards}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(.light) #sa-boot{--sa-ink:#F4F5F8;--sa-blue:#5B8CFF;--sa-bg:#0E0F14;--sa-sub:#A3A7B3}}
+html[data-theme="dark"] #sa-boot,html.dark #sa-boot{--sa-ink:#F4F5F8;--sa-blue:#5B8CFF;--sa-bg:#0E0F14;--sa-sub:#A3A7B3}
+#sa-boot.is-done{opacity:0}
+body:has([ng-server-context]) #sa-boot{display:none}
+@keyframes sa-boot-in{to{opacity:1}}
+#sa-boot .m{--s:170px;position:relative;width:var(--s);height:var(--s)}
+#sa-boot .t,#sa-boot .lead i{position:absolute;left:50%;top:50%;width:calc(var(--s)*.075);height:calc(var(--s)*.15);margin:calc(var(--s)*-.075) 0 0 calc(var(--s)*-.0375);border-radius:99px}
+#sa-boot .t{background:currentColor;transform:rotate(calc(var(--i)*22.5deg)) translateY(calc(var(--s)*-.38));opacity:.16;animation:sa-boot-wave var(--sa-dur) linear infinite;animation-delay:calc(var(--i)*var(--sa-dur)/16 - var(--sa-dur))}
+#sa-boot .lead{position:absolute;inset:0;transform:rotate(22.5deg);animation:sa-boot-lead var(--sa-dur) steps(16) infinite}
+#sa-boot .lead i{background:var(--sa-blue);transform:translateY(calc(var(--s)*-.38));box-shadow:0 0 calc(var(--s)*.08) color-mix(in srgb,var(--sa-blue) 60%,transparent)}
+#sa-boot .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 calc(var(--s)*.27)/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.04em;animation:sa-boot-breathe calc(var(--sa-dur)*2) ease-in-out infinite}
+#sa-boot .w{font-weight:700;font-size:20px;letter-spacing:-.01em;margin-top:-10px}
+#sa-boot .s{font-size:18px;color:var(--sa-sub)}
+@keyframes sa-boot-wave{0%{opacity:1}55%{opacity:.16}100%{opacity:.16}}
+@keyframes sa-boot-lead{from{transform:rotate(22.5deg)}to{transform:rotate(382.5deg)}}
+@keyframes sa-boot-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){#sa-boot .t{animation:none;opacity:.35}#sa-boot .lead,#sa-boot .n{animation:none}#sa-boot{transition:none}}
+</style>
+<div id="sa-boot" role="status" aria-label="Loading"><div class="b"><div class="m" aria-hidden="true"><i class="t" style="--i:0"></i><i class="t" style="--i:1"></i><i class="t" style="--i:2"></i><i class="t" style="--i:3"></i><i class="t" style="--i:4"></i><i class="t" style="--i:5"></i><i class="t" style="--i:6"></i><i class="t" style="--i:7"></i><i class="t" style="--i:8"></i><i class="t" style="--i:9"></i><i class="t" style="--i:10"></i><i class="t" style="--i:11"></i><i class="t" style="--i:12"></i><i class="t" style="--i:13"></i><i class="t" style="--i:14"></i><i class="t" style="--i:15"></i><div class="lead"><i></i></div><div class="n">16</div></div><div class="w">16Ahead</div><div class="s">Loading…</div></div></div>
+<script>
+(function(){var el=document.getElementById('sa-boot');if(!el)return;var start=Date.now(),gone=false;
+function finish(){if(gone)return;gone=true;mo&&mo.disconnect();var up=Date.now()-start;var wait=up<300?0:Math.max(0,900-up);
+setTimeout(function(){el.classList.add('is-done');setTimeout(function(){el.parentNode&&el.parentNode.removeChild(el)},400)},wait)}
+function root(){var r=document.querySelector('[ng-version]');if(r)return r;var k=document.body?document.body.children:[];for(var i=0;i<k.length;i++){if(/-root$/.test(k[i].localName))return k[i]}return null}
+function ready(){var r=root();return !!(r&&r.firstElementChild)}
+if(ready()){finish();return}
+var mo=window.MutationObserver?new MutationObserver(function(){if(ready())finish()}):null;
+if(mo)mo.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(finish,15000)})();
+</script>
+<!-- sa-boot:end -->
   <maya-root></maya-root>
 </body>
 </html>

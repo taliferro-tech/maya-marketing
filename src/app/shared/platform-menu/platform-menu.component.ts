@@ -90,7 +90,10 @@ export class PlatformMenuComponent {
 
   readonly config = PLATFORM_MENU_CONFIG;
   readonly products: MenuProduct[] = menuProductsFor( this.config.app );
-  readonly accountLinks: MenuLink[] = menuAccountLinks( this.config.app );
+  /** An app with its own /today (Network, 2026-12-05) drops the account card's link to the hub's all-apps Today. */
+  private readonly ownToday = this.config.app !== 'todd' && this.config.items.some( ( item ) => item.route === '/today' );
+  readonly accountLinks: MenuLink[] = menuAccountLinks( this.config.app )
+    .filter( ( link ) => !( this.ownToday && /\/\/app\.16ahead\.com\/today/.test( link.url || '' ) ) );
   readonly company = MENU_COMPANY;
   readonly toddProfileUrl = MENU_TODD_PROFILE_URL;
   /** "2026.12.2-build.1 · 319c29b": the build and the commit it was built from (scripts/stamp-commit.mjs writes "commit" at build time; Ty 2026-12-02). */
@@ -121,14 +124,14 @@ export class PlatformMenuComponent {
     return this.withAdminLink( this.section?.items || this.config.items ).filter( ( item ) => this.shown( item ) && menuMatches( this.query, item.label, item.keywords ) );
   }
   /**
-   * One "Admin" link right under Today, so Admin is reachable from every app
-   * without typing the address. In the hub (which has /today and /admin
-   * itself) it shows for workspace admins and the master; in every other app
+   * One "Admin" link right under Today (the hub's, or an app's own /today),
+   * so Admin is reachable from every app without typing the address. In the
+   * hub (which has /today and /admin itself) it shows for workspace admins and the master; in every other app
    * it opens app.16ahead.com/admin and shows only for the master account.
    */
   private withAdminLink ( items: MenuLink[] ): MenuLink[] {
     if ( !this.isLoggedIn || items.some( ( item ) => item.route === '/admin' || /\/\/app\.16ahead\.com\/admin/.test( item.url || '' ) ) ) return items;
-    const isHub = items.some( ( item ) => item.route === '/today' );
+    const isHub = this.config.app === 'todd';
     const isMaster = this.isMaster || ( !!this.userId && this.userId === MASTER_UID );
     if ( isHub ? !( this.isAdmin || isMaster ) : !isMaster ) return items;
     const admin: MenuLink = isHub

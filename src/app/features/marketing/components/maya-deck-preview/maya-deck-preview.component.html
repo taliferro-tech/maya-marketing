@@ -18,7 +18,7 @@
         </label>
       </div>
       <button type="button" class="download" (click)="download()" [disabled]="exporting" [attr.aria-busy]="exporting">
-        @if (exporting) { <span class="spinner" aria-hidden="true"></span> {{ progress || 'Preparing…' }} } @else { Download PDF <span aria-hidden="true">↓</span> }
+        @if (exporting) { <sa-preloader mode="spinner"></sa-preloader> {{ progress || 'Preparing…' }} } @else { Download PDF <span aria-hidden="true">↓</span> }
       </button>
       <button type="button" class="close" (click)="close()" [disabled]="exporting" aria-label="Close preview">×</button>
     </div>

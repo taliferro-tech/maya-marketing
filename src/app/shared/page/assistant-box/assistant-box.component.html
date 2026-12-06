@@ -190,7 +190,7 @@
         <div class="ios-row d-flex align-items-center w-100 gap-2">
           <input #inputRef [(ngModel)]="assistantPrompt" (ngModelChange)="onPromptChange($event)" (keydown)="handleKeyDown($event)" (keydown.enter)="askAssistant()" class="ios-input w100" autocomplete="off" [disabled]="isDemoRunning || isLoading" [placeholder]="isDemoRunning ? 'Demo running…' : placeholder" />
           <button type="button" class="btn-todd" (click)="askAssistant()" [disabled]="isDemoRunning || isLoading">
-            <span *ngIf="isLoading"><i class="fa-solid fa-spinner fa-spin"></i></span>
+            <span *ngIf="isLoading"><sa-preloader mode="spinner"></sa-preloader></span>
             <span *ngIf="!isLoading"><i class="fa-solid fa-arrow-up"></i></span>
           </button>
           <ng-container *ngIf="parentOwnsHistory">

@@ -9,7 +9,7 @@
       <div class="d-flex gap-2 flex-wrap" *ngIf="contacts && contacts.length">
         <button class="btn btn-light" (click)="onStart()" [disabled]="isloading || isRunning || !contacts.length">
           <span *ngIf="isloading">
-            <i class="fa-solid fa-spinner fa-spin"></i>
+            <sa-preloader mode="spinner"></sa-preloader>
           </span>
           <span *ngIf="!isloading">
             <i class="fa-regular fa-envelope me-2"></i> Start </span>

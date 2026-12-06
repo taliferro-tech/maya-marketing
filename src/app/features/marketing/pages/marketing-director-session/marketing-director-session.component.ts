@@ -44,6 +44,7 @@ import { CHAT_BRIEF_MARKER, MayaJob, MayaJobsService, jobPath } from '../../../.
 import { HeldJob, asksQuestion, chatExcerpt, heldJobNotice, planDirectorActions, withAnswers } from '../../models/held-job';
 import { AlsoFromUsComponent } from '../../../../shared/also-from-us/also-from-us.component';
 
+import { SaPreloaderComponent } from '../../../../shared/sa-preloader/sa-preloader.component';
 interface ReportOperationalData {
   socialPosts?: SocialPost[];
   contacts?: Contact[];
@@ -95,7 +96,7 @@ const LEGACY_RECEIPT_ROUTES: Array<[RegExp, ( id: string ) => string]> = [
 @Component( {
   selector: 'app-marketing-director-session',
   standalone: true,
-  imports: [ AlsoFromUsComponent, SiteFooterComponent, CommonModule, FormsModule, RouterModule, MayaDeckPreviewComponent, DemoVideoComponent],
+  imports: [SaPreloaderComponent,  AlsoFromUsComponent, SiteFooterComponent, CommonModule, FormsModule, RouterModule, MayaDeckPreviewComponent, DemoVideoComponent],
   templateUrl: './marketing-director-session.component.html',
   styleUrls: ['./marketing-director-session.component.css']
 } )

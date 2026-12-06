@@ -24,12 +24,13 @@ import { AssistantComposerContactPayload } from '../../../services/todd-assistan
 import { AssistantUiService } from '../../../services/assistant-ui.service';
 import { ToddGuestPreviewService } from '../../../services/todd-guest-preview.service';
 
+import { SaPreloaderComponent } from '../../sa-preloader/sa-preloader.component';
 type ChatMsg = { role: 'user' | 'assistant'; content: string; };
 
 @Component( {
     selector: 'app-assistant-box',
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [SaPreloaderComponent, CommonModule, FormsModule],
     templateUrl: './assistant-box.component.html',
     styleUrls: ['./assistant-box.component.css']
 } )

@@ -91,7 +91,7 @@
               <span *ngIf="job.summary" class="wk-row__summary">{{ job.summary }}</span>
             </span>
             <span class="wk-status" [attr.data-tone]="statusTone( job )">
-              <span *ngIf="isActive( job )" class="wk-spinner" aria-hidden="true"></span>{{ statusLabel( job ) }}</span>
+              <sa-preloader mode="spinner" *ngIf="isActive( job )"></sa-preloader>{{ statusLabel( job ) }}</span>
           </a>
         </section>
       </ng-container>
@@ -117,7 +117,7 @@
                 <span class="wk-meta">Asked {{ shortDateTime( job.createdAt ) }}</span>
               </span>
               <span class="wk-status" [attr.data-tone]="statusTone( job )">
-                <span *ngIf="isActive( job )" class="wk-spinner" aria-hidden="true"></span>{{ statusLabel( job ) }}</span>
+                <sa-preloader mode="spinner" *ngIf="isActive( job )"></sa-preloader>{{ statusLabel( job ) }}</span>
             </div>
             <p *ngIf="job.summary" class="wk-note">{{ job.summary }}</p>
             <p *ngIf="hasMoreRequest( job )" class="wk-quote" [class.is-clamped]="!requestOpen[job.id]">“{{ job.request }}”</p>

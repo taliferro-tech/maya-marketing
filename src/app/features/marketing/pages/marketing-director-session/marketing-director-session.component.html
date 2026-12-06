@@ -12,7 +12,7 @@
           <textarea rows="3" [(ngModel)]="prompt" (ngModelChange)="handlePromptChange($event)" (keydown)="handlePromptKeydown($event)" placeholder="Ask the Marketing Assistant…" aria-label="Ask the Marketing Assistant"></textarea>
           <div class="maya-composer__row">
             <button type="button" class="maya-attach" *ngIf="hasPaidWorkspaceAccess" (click)="generateStatusReport()" [disabled]="statusReportGenerating" [attr.aria-busy]="statusReportGenerating">
-              <span *ngIf="statusReportGenerating" class="maya-button-spinner" aria-hidden="true"></span>
+              <sa-preloader mode="spinner" *ngIf="statusReportGenerating"></sa-preloader>
               <svg *ngIf="!statusReportGenerating" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg>
               {{ statusReportGenerating ? 'Creating report…' : 'Status report' }}
             </button>
@@ -82,7 +82,7 @@
         <textarea #dockedPrompt rows="1" [(ngModel)]="prompt" (ngModelChange)="handlePromptChange($event); fitDockedPrompt()" (keydown)="handlePromptKeydown($event)" placeholder="Ask the Marketing Assistant…" aria-label="Ask the Marketing Assistant"></textarea>
         <div class="maya-composer__row">
           <button type="button" class="maya-attach" *ngIf="hasPaidWorkspaceAccess" (click)="generateStatusReport()" [disabled]="statusReportGenerating" [attr.aria-busy]="statusReportGenerating">
-            <span *ngIf="statusReportGenerating" class="maya-button-spinner" aria-hidden="true"></span>
+            <sa-preloader mode="spinner" *ngIf="statusReportGenerating"></sa-preloader>
             <svg *ngIf="!statusReportGenerating" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg>
             {{ statusReportGenerating ? 'Creating report…' : 'Status report' }}
           </button>

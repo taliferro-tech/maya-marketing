@@ -7,6 +7,7 @@ import { Subscription } from 'rxjs';
 import { MayaAuthService } from '../../services/maya-auth.service';
 import { EmailFillIn, EmailSendTarget, MayaJob, MayaJobStep, MayaJobsService, MayaPlanFit, PushbackLevel, CHAT_BRIEF_MARKER, jobPath } from '../../services/maya-jobs.service';
 
+import { SaPreloaderComponent } from '../../shared/sa-preloader/sa-preloader.component';
 /**
  * Opens an email Maya designed in Email Creator to revise it there. Email
  * Creator loads it from Docs, with its images (web-products/email-creator,
@@ -137,7 +138,7 @@ function contactListsFor ( job: MayaJob | null ): ContactListResult[] {
 @Component( {
   selector: 'app-work',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [SaPreloaderComponent, CommonModule, FormsModule, RouterModule],
   templateUrl: './work.component.html',
   styleUrl: './work.component.css',
 } )

@@ -6,11 +6,12 @@ import { MayaDeckPdfService } from '../../services/maya-deck-pdf.service';
 import { MayaDeckThemeService } from '../../services/maya-deck-theme.service';
 import { MayaDeckSlideComponent } from '../maya-deck-slide/maya-deck-slide.component';
 
+import { SaPreloaderComponent } from '../../../../shared/sa-preloader/sa-preloader.component';
 /** Full-screen deck preview: the user reviews the real slides, adjusts look and accent, then downloads. */
 @Component({
   selector: 'maya-deck-preview',
   standalone: true,
-  imports: [NgStyle, MayaDeckSlideComponent],
+  imports: [SaPreloaderComponent, NgStyle, MayaDeckSlideComponent],
   templateUrl: './maya-deck-preview.component.html',
   styleUrl: './maya-deck-preview.component.css'
 })
