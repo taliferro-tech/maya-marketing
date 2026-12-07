@@ -209,6 +209,24 @@ export class PublicMarketingDirectorService {
     }
   }
 
+  /** One id per page load, so a conversation's turns stay together in Admin › Conversations. */
+  private readonly conversationId = Math.random().toString( 36 ).slice( 2, 12 );
+
+  /** A random id kept in this browser, so a visitor's turns group together. */
+  private visitorId (): string {
+    try {
+      const key = '16a-visitor-id';
+      let id = localStorage.getItem( key ) || '';
+      if ( !id ) {
+        id = `v-${ Math.random().toString( 36 ).slice( 2, 12 ) }`;
+        localStorage.setItem( key, id );
+      }
+      return id;
+    } catch {
+      return '';
+    }
+  }
+
   async askDirector (
     message: string,
     history: PublicMarketingDirectorMessage[],
@@ -222,6 +240,9 @@ export class PublicMarketingDirectorService {
         message: String( message || '' ).trim(),
         includeWhy: true,
         turn: this.nextTurn(),
+        // Admin › Conversations groups a visitor's turns by these (no personal data).
+        visitorId: this.visitorId(),
+        conversationId: this.conversationId,
         accessMode,
         workspaceContext: workspaceContext || null,
         history: ( history || [] ).slice( -10 ).map( item => ( {
