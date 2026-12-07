@@ -50,14 +50,15 @@ export const FOOTER_GROUPS: FooterGroup[] = GROUPS.map( ( group ) => ( {
 const CONSULT_BODY = 'Hi Taliferro Tech,\n\nOur business: \nWork we want off our plate: \nTools we use today: \n';
 
 /**
- * The office line. A full address shows the street with the city under it;
- * "Seattle, WA" alone (no office, Ty 2026-12-01) shows as itself over "Office"
- * instead of "Seattle" over "WA".
+ * The office line: the street (with any suite) over "City, ST ZIP".
+ * "9030 35th Ave SW, Suite 100, Seattle, WA 98126" (the mailing address,
+ * Ty 2026-12-06) shows "9030 35th Ave SW, Suite 100" over "Seattle, WA 98126".
+ * A bare "Seattle, WA" shows as itself over "Office".
  */
 function addressLines ( address: string ): { street: string; city: string; } {
   const parts = address.split( /,\s*/ );
   if ( parts.length < 3 ) return { street: address, city: 'Office' };
-  return { street: parts[0], city: parts.slice( 1 ).join( ', ' ) };
+  return { street: parts.slice( 0, -2 ).join( ', ' ), city: parts.slice( -2 ).join( ', ' ) };
 }
 
 export const FOOTER_CONTENT = {
