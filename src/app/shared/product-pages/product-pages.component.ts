@@ -26,6 +26,12 @@ import { PRODUCT_PAGES_CONFIG } from './product-pages.config';
 } )
 export class ProductPagesComponent implements OnInit, OnDestroy {
   @Input() page?: 'help' | 'about';
+  /** Optional overrides, for an app whose Help page answers a search
+   *  ("How to add an email signature"). Unset, the defaults below apply. */
+  @Input() heading?: string;
+  @Input() subheading?: string;
+  @Input() metaTitle?: string;
+  @Input() metaDescription?: string;
 
   readonly config = PRODUCT_PAGES_CONFIG;
   readonly content: ProductPagesContent = PRODUCT_PAGES[this.config.key]!;
@@ -46,10 +52,11 @@ export class ProductPagesComponent implements OnInit, OnDestroy {
   /** Search engines read these from the prerendered HTML. */
   ngOnInit (): void {
     const { name, tagline, about } = this.content;
-    const title = this.current === 'help' ? `${ name } Help: how to use ${ name }` : `About ${ name }: ${ tagline }`;
-    const description = this.current === 'help'
+    const title = this.metaTitle
+      || ( this.current === 'help' ? `${ name } Help: how to use ${ name }` : `About ${ name }: ${ tagline }` );
+    const description = this.metaDescription || ( this.current === 'help'
       ? `How to use ${ name }: getting started in four steps, and answers to common questions. ${ tagline }`
-      : about;
+      : about );
     const canonical = this.canonicalLink();
     this.previous = {
       title: this.title.getTitle(),

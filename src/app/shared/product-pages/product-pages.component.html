@@ -32,8 +32,8 @@
 
     <main class="pp-main">
       <ng-container *ngIf="current === 'help'; else about">
-        <h1 class="pp-h1">Help</h1>
-        <p class="pp-sub">How to use {{ content.name }}.</p>
+        <h1 class="pp-h1">{{ heading || 'Help' }}</h1>
+        <p class="pp-sub">{{ subheading || 'How to use ' + content.name + '.' }}</p>
 
         <h2 class="pp-label">Getting started</h2>
         <ol class="pp-steps">
@@ -51,7 +51,8 @@
 
       <ng-template #about>
         <div class="pp-hero">
-          <span class="pp-chip" aria-hidden="true"><span class="um-glyph" [attr.data-key]="content.key"></span></span>
+          <span *ngIf="config.logoDark; else glyph" class="pp-chip pp-chip--dial" aria-hidden="true"><img class="brand-mark--light" [src]="config.logo" alt="" /><img class="brand-mark--dark" [src]="config.logoDark" alt="" /></span>
+          <ng-template #glyph><span class="pp-chip" aria-hidden="true"><span class="um-glyph" [attr.data-key]="content.key"></span></span></ng-template>
           <div>
             <h1 class="pp-h1">{{ content.name }}</h1>
             <p class="pp-sub">{{ content.tagline }}</p>
