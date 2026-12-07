@@ -8,8 +8,9 @@ import { PLATFORM_MENU_CONFIG } from '../platform-menu/platform-menu.config';
 
 /**
  * "Also from us <logo> Product" beside "Powered by TODD" on a landing page:
- * a different product, picked at random, on every visit. Never this app, and
- * never Ask TODD (TODD is already in the line).
+ * a different product, picked at random, on every visit. Never the app this
+ * page belongs to, never the General Assistant, and never 16Ahead itself
+ * ("Powered by 16Ahead" is already in the line). Ty, 2026-12-06.
  *
  *   <a appAlsoFromUs></a>
  *   <a appAlsoFromUs [skip]="['music']"></a>   (the page links Music itself)
@@ -38,7 +39,7 @@ export class AlsoFromUsComponent implements OnInit {
   private readonly isBrowser = isPlatformBrowser( inject( PLATFORM_ID ) );
 
   ngOnInit (): void {
-    const choices = menuProductsFor( PLATFORM_MENU_CONFIG.app ).filter( ( product ) => product.key !== 'ask-todd' && !this.skip.includes( product.key ) );
+    const choices = menuProductsFor( PLATFORM_MENU_CONFIG.app ).filter( ( product ) => product.key !== 'ask-todd' && product.key !== 'todd' && product.key !== PLATFORM_MENU_CONFIG.app && !this.skip.includes( product.key ) );
     this.picked = this.isBrowser;
     this.product = this.isBrowser ? choices[Math.floor( Math.random() * choices.length )] : choices[0];
   }

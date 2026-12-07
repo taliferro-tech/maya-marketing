@@ -16,6 +16,7 @@ import {
 import { WriteAccessService, WriteAccessState } from '../../services/write-access.service';
 import { WebCheckoutService } from '../../shared/write-access/web-checkout.service';
 import { WriteAccessPromptService } from '../../shared/write-access/write-access-prompt.service';
+import { SiteFooterComponent } from '../../shared/site-footer/site-footer.component';
 
 /**
  * /pricing - "Browse free, create with the app." Same page on every TODD
@@ -27,7 +28,7 @@ import { WriteAccessPromptService } from '../../shared/write-access/write-access
 @Component( {
   selector: 'app-get-the-app',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [SiteFooterComponent, CommonModule, RouterModule],
   templateUrl: './get-the-app.component.html',
   styleUrl: './get-the-app.component.css',
 } )
