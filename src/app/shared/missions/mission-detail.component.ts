@@ -417,11 +417,16 @@ export class MissionDetailComponent implements OnDestroy {
 
   readonly yourTime = computed( () => {
     const m = this.mission()!;
-    const mine = m.steps.filter( ( s ) => s.owner === 'person' && s.holder.assigneeId === this.viewerId() && !s.when );
+    const yours = m.steps.filter( ( s ) => s.owner === 'person' && s.holder.assigneeId === this.viewerId() );
+    const mine = yours.filter( ( s ) => !s.when );
     const minutes = mine.reduce( ( sum, s ) => sum + ( s.minutes || ( s.kind === 'approval' ? 3 : s.kind === 'decision' ? 1 : 10 ) ), 0 );
     const approvals = mine.filter( ( s ) => s.kind === 'approval' ).length;
-    if ( !minutes ) return 'None. 16Ahead and the Marketing Assistant do every step.';
-    return `About ${minutes} minute${minutes === 1 ? '' : 's'}${approvals ? `, for ${approvals} approval${approvals === 1 ? '' : 's'}` : ''}`;
+    // Approvals that only come up if something happens (replies, opens) are counted apart, so the panel matches the timeline.
+    const maybe = yours.filter( ( s ) => s.when && s.kind === 'approval' ).length;
+    const more = maybe ? `, plus up to ${maybe} more if they come up` : '';
+    if ( !minutes && !maybe ) return 'None. 16Ahead and the Marketing Assistant do every step.';
+    if ( !minutes ) return `None for sure. Up to ${maybe} approval${maybe === 1 ? '' : 's'} if they come up.`;
+    return `About ${minutes} minute${minutes === 1 ? '' : 's'}${approvals ? `, for ${approvals} approval${approvals === 1 ? '' : 's'}` : ''}${more}`;
   } );
 
   /** Asset set (13a): what Maya made that the waiting approval covers. */
