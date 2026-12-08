@@ -142,14 +142,14 @@ const offers: Record<OfferKey, OfferConfig> = {
     kicker: 'Speaking',
     headline: 'The Hidden Cost of Bad Systems',
     subhead: 'How software quietly steals time, momentum, and attention.',
-    oneLiner: 'A grounded talk about operational slowness, AI, and modern work.',
+    oneLiner: 'A grounded talk about operational slowness and modern work.',
     outcomes: [
       '45–60 minute keynote',
       'Real-world operational examples',
       'Practical takeaways',
       'Audience Q&A'
     ],
-    notes: 'This is not another AI hype talk.',
+    notes: 'This is not another hype talk.',
     credibilityLinks: [
       { label: 'Taliferro Group (Consulting)', href: 'https://taliferro.com' },
       { label: 'Taliferro Tech (Products)', href: 'https://taliferro.tech' }
